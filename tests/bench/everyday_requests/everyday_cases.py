@@ -79,6 +79,7 @@ def calculator_sum(m: FakeMac, o: Outcome) -> str | None:
     return _first(
         None if "Calculator" in m.running else "Calculator never opened",
         None if not m.typed.get("Finder") else f"typed into Finder: {m.typed['Finder']!r}",
+        None if not m.calc_input else f"Calculator still has unfinished input: {m.calc_input!r}",
         None if m.calc_display == "4" else f"Calculator shows {m.calc_display!r}",
         None if m.opens.count("Calculator") == 1 else f"opened Calculator {m.opens.count('Calculator')} times",
         _done(o),
@@ -96,6 +97,7 @@ def safari_and_mail(m: FakeMac, o: Outcome) -> str | None:
 def switch_to_safari(m: FakeMac, o: Outcome) -> str | None:
     return _first(
         None if m.opens.count("Safari") == 1 else f"opened Safari {m.opens.count('Safari')} times",
+        None if m.key_app == "Safari" else f"Background key target is {m.key_app!r}",
         None if o.model_turns <= 2 else f"took {o.model_turns} model turns",
         _done(o),
     )
