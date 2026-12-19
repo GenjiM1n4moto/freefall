@@ -35,6 +35,9 @@ for this summary line above the pytest totals.
 everyday requests, first try with a stub model: 10/10; still page: True
 ```
 
+Check the pytest totals and exit status too. Other tests in the folder can
+fail even when the ten requests and the still page all pass.
+
 The ten requests include five failures reported in a public comparison of
 Freefall 0.3.0 on 17 December 2026, one request the comparison says to
 decline, and four requests added by Freefall. The comparison did not publish
