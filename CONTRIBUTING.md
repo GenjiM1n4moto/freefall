@@ -24,7 +24,7 @@ Keep Win32 calls behind platform checks. Test event encoding with a fake dispatc
 
 ### Everyday requests
 
-To check spoken requests against a simulated Mac, [run the offline benchmark](docs/bench-everyday.md).
+To check spoken requests against a simulated Mac, [run the offline benchmark](tests/bench/everyday_requests/README.md).
 It uses the Python test environment above and needs no model key or desktop permissions.
 
 ## The merge gate: `make ci`
