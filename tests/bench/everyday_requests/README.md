@@ -77,7 +77,11 @@ page. It starts like `scroll-down` except that `page_scrolls` is false.
 2. Inspect [FakeMac](everyday_mac.py) to see
    what each command changed. In Background mode, an app can receive keys
    while another app remains in front.
-3. Run the whole folder again. The summary needs all ten requests and the
+   If the commands match but `Outcome` still shows `active`, rerun the
+   folder. Before changing `RECORDED`, check whether the client received
+   the final `task.updated` event (`done` or `stopped`). See
+   [#2283](https://github.com/walidboulanouar/freefall/issues/2283).
+3. Check the summary from a full run. It needs all ten requests and the
    control in the same run. The [test harness](test_everyday_requests.py)
    compares each result with `RECORDED`, so even an improvement can fail the
    test. If the change is intentional, update the affected entry and this
