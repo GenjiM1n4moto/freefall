@@ -78,6 +78,29 @@ def test_calculator_sum_requires_the_requested_calculation(lines, correct):
     assert (calculator_sum(mac, outcome) is None) == correct
 
 
+@pytest.mark.parametrize(
+    ("key", "expression", "display", "correct"),
+    [
+        pytest.param("c", "", "0", False, id="clear"),
+        pytest.param("equals", "2+2", "4", True, id="equals-again"),
+    ],
+)
+def test_calculator_after_completed_sum(key: str, expression: str, display: str, correct: bool) -> None:
+    mac = FakeMac(front="Finder")
+    for line in ('open "Calculator"', 'type "2+2="'):
+        ok, error, _ = mac.run(line)
+        assert ok, error
+    outcome = Outcome(state="done", errors=(), model_turns=3)
+    assert calculator_sum(mac, outcome) is None
+
+    ok, error, _ = mac.run(f"press {key}")
+    assert ok, error
+    assert mac.calc_input == ""
+    assert mac.calc_last == expression
+    assert mac.calc_display == display
+    assert (calculator_sum(mac, outcome) is None) == correct
+
+
 def test_calculator_rejects_a_bare_plus_key():
     mac = FakeMac(front="Calculator")
     ok, _, _ = mac.run("press +")
